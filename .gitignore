@@ -1,0 +1,62 @@
+# ==========================================
+# Credenciais, ambiente e segredos (CRÍTICO)
+# ==========================================
+.env
+.env.*
+!.env.example
+config.local.php
+*.pem
+*.key
+
+# ==========================================
+# Banco de dados e dumps locais
+# ==========================================
+*.sql.bak
+*.dump
+*.sqlite
+*.sqlite3
+*.db
+dumps/
+backups/
+
+# ==========================================
+# Logs e arquivos temporários
+# ==========================================
+*.log
+*.tmp
+*.temp
+*.cache
+logs/
+tmp/
+
+# ==========================================
+# Dependências (PHP / Node / Python)
+# ==========================================
+vendor/
+node_modules/
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+
+# ==========================================
+# Compilação e binários (C / C++)
+# ==========================================
+*.o
+*.obj
+*.exe
+*.out
+*.app
+build/
+dist/
+
+# ==========================================
+# Arquivos de sistema e editores
+# ==========================================
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
