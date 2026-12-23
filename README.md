@@ -1,64 +1,30 @@
-# 🏪 Gestão de Lojas (em C)
+# Gestão de Negócios
 
-> 🚧 **Projeto em desenvolvimento.** A primeira versão já roda no terminal, mas ainda faltam funcionalidades importantes (veja a lista abaixo).
+Sistema voltado ao controle operacional, registro de lançamentos financeiros e acompanhamento de movimentações para apoio à gestão de negócios.
 
-Sistema de gestão de estoque para lojas, desenvolvido em **linguagem C**. O objetivo é praticar estruturas de dados, validação de entrada e organização de código em um problema do mundo real.
+## Objetivo
+
+Centralizar cadastros, entradas e saídas em uma estrutura organizada e rastreável, facilitando a conferência de saldos, a validação de dados e a identificação de divergências financeiras.
 
 ## Funcionalidades
 
-**Concluídas**
-- [x] Menu interativo no terminal
-- [x] Cadastro de produtos (nome, preço e quantidade em estoque)
-- [x] Listagem de produtos em formato de tabela
-- [x] Validação de entrada: nome vazio, nome maior que o limite, preço e quantidade inválidos ou negativos, letras no lugar de números
-
-**Planejadas**
-- [ ] Salvar e carregar os dados em arquivo
-- [ ] Remover produtos (o campo `ativo` já prepara a exclusão lógica)
-- [ ] Editar produtos
-- [ ] Controle de vendas e baixa de estoque
-- [ ] Relatórios simples (por exemplo, produtos com estoque baixo)
-
-## Decisões de projeto
-
-- **Preço em centavos (`int`):** evita erros de arredondamento do `float`. O valor digitado em reais é convertido na entrada e mostrado em reais na listagem, usando divisão e resto inteiros.
-- **Exclusão lógica:** cada produto tem um campo `ativo`, para que a remoção futura não exija deslocar elementos no vetor.
-- **Vetor de tamanho fixo (100 produtos):** simples e suficiente para a primeira versão.
-- **Tratamento do buffer de entrada:** leitura do nome com `fgets`, remoção do `\n` com `strcspn` e limpeza do buffer depois de cada `scanf`, para evitar leituras puladas.
-
-## Como compilar e executar
-
-```bash
-gcc -Wall -Wextra -o gestao_lojas main.c
-./gestao_lojas
-```
-
-## Exemplo de uso
-
-```
-=== SISTEMA DE GESTAO DE ESTOQUE ===
-1. Cadastrar produto
-2. Listar produtos
-0. Sair
-```
-
-## Limitações conhecidas
-
-- Os dados ficam apenas na memória e se perdem ao fechar o programa (o salvamento em arquivo é o próximo passo).
-- Capacidade máxima de 100 produtos.
-- Ainda não há remoção nem edição de produtos.
+- **Cadastros base:** gestão de clientes, produtos/serviços e categorias de lançamento.
+- **Controle de movimentações:** registro de entradas e saídas com validação de campos e status.
+- **Conciliação básica:** cruzamento entre valores previstos e realizados para apoiar a conferência.
+- **Relatórios e consultas:** visão consolidada de saldo, histórico por período e itens pendentes.
 
 ## Tecnologias
 
-- Linguagem C
-- GCC
+- **Banco de dados:** MySQL / SQL (modelagem relacional e consultas de apoio)
+- **Back-end / Lógica:** *(preencher com a linguagem principal usada no projeto, ex.: C, PHP ou Python)*
+- **Controle de versão:** Git e GitHub
 
-## Observação
+## Estrutura do Repositório
 
-Projeto desenvolvido por mim, com orientação de IA para revisão do código e discussão das decisões de projeto.
-
-## Autor
-
-**João Vitor Cardoso da Silva**
-Estudante de Engenharia de Software · Maringá, PR
-📧 joaovitor2008cardoso@gmail.com
+```text
+gestao_de_negocios/
+├── docs/           # Documentação técnica, diagramas e anotações
+├── sql/            # Scripts de criação de tabelas, índices e dados de exemplo
+├── src/            # Código-fonte principal da aplicação
+├── .gitignore      # Regras para ignorar credenciais, dumps e arquivos locais
+└── README.md       # Documentação do projeto
